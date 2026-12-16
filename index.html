@@ -54,7 +54,7 @@ p{margin:0}
 .frame>i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
 .frame>i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
 .frame>i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
-.ph{width:100%;display:block;object-fit:cover;border-radius:4px}
+.ph{width:100%;height:auto;display:block;object-fit:cover;border-radius:4px}
 .placeholder{display:grid;place-items:center;text-align:center;border:1.5px dashed var(--stone);border-radius:4px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(207,198,184,.25) 14px 15px);color:var(--soft);font-size:14px;padding:24px}
 .placeholder b{display:block;font:600 15px Jost,sans-serif;color:var(--slate);margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
 /* hero */
@@ -174,7 +174,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--slate
 .win .bar span{width:9px;height:9px;border-radius:50%;background:var(--stone)}
 .win .bar em{margin-left:auto;font:600 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--soft)}
 .win.after .bar em{color:var(--slate)}
-.win img{display:block;width:100%;aspect-ratio:831/941;object-fit:cover}
+.win img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .diff{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .diff div{border-top:1.5px solid var(--slate);padding-top:12px}
 .diff b{display:block;font:600 15px Jost,sans-serif;margin-bottom:6px}
@@ -636,6 +636,19 @@ body.lock{overflow:hidden}
 .req-note{font-size:13px;color:var(--soft);margin:-4px 0 0}
 footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .consent input[type=checkbox]{width:22px!important;height:22px!important;flex:none}
+
+img{max-width:100%;height:auto}
+@media(max-width:760px){
+.cmp{grid-template-columns:minmax(0,1fr)}
+.cmp .win:not(.after){order:1}
+.cmp .head.l{order:2}
+.cmp .c.l{order:3}
+.cmp .win.after{order:4;margin-top:36px}
+.cmp .head.r{order:5}
+.cmp .c.r{order:6}
+.cmp .c{font-size:16px;gap:12px;padding:13px 2px}
+.cmp .mk{width:24px;height:24px;font-size:12px}
+}
 </style>
 </head>
 <body>
