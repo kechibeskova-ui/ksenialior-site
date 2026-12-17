@@ -1329,17 +1329,18 @@ document.querySelectorAll('form.f').forEach(form=>{
     if(form.dataset.busy)return;
     const sec=form.closest('section[id],main>div[id],[id].page')||form.closest('[id]');
     const kind=form.id==='briefForm'?'Personal Styling request':form.id==='teamForm'?'Workshop for Teams request':'Free Chapter 1 request';
-    const data={_subject:'New website lead: '+kind,_template:'table',_captcha:'false','Request type':kind,'Page':location.href};
+    const data={access_key:'2993e06f-7b44-4eb6-9d98-9febce7c0ebc',subject:'New website lead: '+kind,from_name:'ksenialior.com','Request type':kind,'Page':location.href};
     flds.forEach(f=>{const i=f.querySelector('input:not([type=checkbox]),select,textarea');if(!i)return;const l=f.querySelector('label');let k=(l?l.textContent:i.placeholder||i.type).replace(/[*]|optional/g,'').trim();if(i.type==='email'){k='email'}data[k]=i.value.trim()});
     data['Consent']='Yes';
     const hp=form.querySelector('input[name=_honey]');if(hp&&hp.value)return;
     const err=form.querySelector('.senderr');if(err)err.remove();
     form.dataset.busy='1';const bt=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Sending…'}
-    fetch('https://formsubmit.co/ajax/'+(form.dataset.sendTo||'info@ksenialior.com'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ac.signal})
     .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw new Error(j.message||'send failed')}))
     .then(()=>{form.classList.add('sent');const d=form.querySelector('.done');d.setAttribute('tabindex','-1');d.focus()})
     .catch(()=>{const p=document.createElement('p');p.className='senderr';p.setAttribute('role','alert');p.innerHTML='Something went wrong — please try again or write to <a href="mailto:info@ksenialior.com">info@ksenialior.com</a>.';(btn||form).insertAdjacentElement('afterend',p)})
-    .finally(()=>{delete form.dataset.busy;if(btn){btn.disabled=false;btn.textContent=bt}});
+    .finally(()=>{clearTimeout(tm);delete form.dataset.busy;if(btn){btn.disabled=false;btn.textContent=bt}});
   });
 });
 })();
