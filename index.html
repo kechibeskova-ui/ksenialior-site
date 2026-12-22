@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Rectangle Effect Playbook — Ksenia Lior, Online Visual Positioning Expert</title>
 <meta name="description" content="Online visual positioning for video calls: The Rectangle Effect Playbook, personal styling for online presence and team workshops by Ksenia Lior.">
+<link rel="alternate" hreflang="en" href="https://ksenialior.com/">
+<link rel="alternate" hreflang="ru" href="https://ksenialior.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://ksenialior.com/">
 <link rel="canonical" href="https://ksenialior.com/">
 <meta name="theme-color" content="#F4F1EB">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -650,6 +653,9 @@ img{max-width:100%;height:auto}
 .cmp .mk{width:24px;height:24px;font-size:12px}
 }
 .senderr{margin-top:12px;font-size:14px;color:#A3472F}.senderr a{color:inherit}
+.lang{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 13px Jost,sans-serif;letter-spacing:.12em;color:var(--slate);text-decoration:none;border:1px solid var(--stone);border-radius:999px;padding:0 12px;min-height:34px}
+.lang:hover{border-color:var(--slate)}
+@media(max-width:960px){.lang{margin-left:auto}.hdr .burger{margin-left:6px}}
 </style>
 </head>
 <body>
@@ -665,6 +671,7 @@ img{max-width:100%;height:auto}
 <a href="#about" data-r="about">About</a>
 <a href="#article" data-r="article">Free chapter</a>
 </nav>
+<a class="lang" href="/ru/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
 <a class="btn" id="hcta" href="#pb-chapter">Read Chapter 1 free</a>
 <label class="burger" id="burger" for="navt" aria-label="Menu" role="button" tabindex="0"><span></span></label>
 </div></header>
@@ -1343,6 +1350,7 @@ document.querySelectorAll('form.f').forEach(form=>{
     .finally(()=>{clearTimeout(tm);delete form.dataset.busy;if(btn){btn.disabled=false;btn.textContent=bt}});
   });
 });
+document.querySelectorAll('a.lang').forEach(a=>a.addEventListener('click',()=>{if(location.hash)a.href=a.getAttribute('href').split('#')[0]+location.hash}));
 })();
 </script>
 </body>
