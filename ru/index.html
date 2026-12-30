@@ -661,6 +661,7 @@ img{max-width:100%;height:auto}
 @media(max-width:960px){.lang{margin-left:auto}.hdr .burger{margin-left:6px}}
 .rv-item{max-width:940px}.rv-item+.rv-item{margin-top:64px}.rv-item+.rv-item .rv{margin-top:0}.rv-case3{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}.rv-shot{margin:0}.rv-zoom{display:block;position:relative;text-decoration:none}.rv-zoom span{display:none}
 .rv-dlg{border:0;padding:0;background:none;max-width:min(94vw,620px);max-height:92vh;overflow:auto;border-radius:12px}.rv-dlg::backdrop{background:rgba(28,33,40,.82)}.rv-dlg img{display:block;width:100%;height:auto}.rv-dlg button{position:sticky;bottom:0;display:block;width:100%;min-height:52px;border:0;background:var(--slate);color:#FBFAF7;font:600 17px Jost,sans-serif;cursor:pointer}
+.rv-pair img,.rv-look3 img{cursor:zoom-in}.rv-pair img:focus-visible,.rv-look3 img:focus-visible{outline:3px solid var(--camel);outline-offset:3px}.rv-dlg.ph[open]{display:flex;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding-bottom:52px;border-radius:0;background:rgb(28,33,40)}.rv-dlg.ph img{flex:none;margin:auto;width:auto;max-width:100%;max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);cursor:zoom-in}.rv-dlg.ph img.z{max-width:none;max-height:none;cursor:zoom-out}.rv-dlg.ph button{position:fixed;left:0;right:0;bottom:0}
 @media(max-width:700px){#reviews-ps h2+.rv-item{margin-top:28px}.rv-item{display:flex;flex-direction:column;gap:18px}.rv-item+.rv-item{margin-top:36px;padding-top:36px;border-top:1px solid var(--stone)}.rv-item .rv{display:contents}
 .rv-item .rv-card{order:1;background:none;border:0;border-radius:0;padding:0;gap:14px}.rv-item .rv-who{order:-1;margin:0;padding:3px 0 0 4px;border:0}.rv-item .rv-who small{display:block;line-height:1.4}.rv-item .rv-card .q{font-size:20px;line-height:1.45}.rv-item .rv-card .q::before{display:none}
 .rv-item .rv-pair.rv-ba{order:2;margin:0;gap:14px 12px}.rv-item .rv-pair:not(.rv-ba){order:2;display:flex;gap:12px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rv-item .rv-pair::-webkit-scrollbar{display:none}.rv-item .rv-pair:not(.rv-ba)>*{flex:0 0 72%;width:72%;scroll-snap-align:start}
@@ -1389,6 +1390,12 @@ document.querySelectorAll('form.f').forEach(form=>{
 document.querySelectorAll('a.lang').forEach(a=>a.addEventListener('click',()=>{if(location.hash)a.href=a.getAttribute('href').split('#')[0]+location.hash}));
 })();
 </script>
-<script>(function(){var d=document.getElementById('rvDlg');if(!d||!d.showModal)return;var m=d.querySelector('img');document.querySelectorAll('.rv-zoom').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();m.src=a.href;m.alt=a.querySelector('img').alt;d.showModal();d.scrollTop=0})});d.addEventListener('click',function(e){if(e.target!==m)d.close()})})();</script>
+<script>(function(){var d=document.getElementById('rvDlg');if(!d||!d.showModal)return;var m=d.querySelector('img');
+function fit(){m.classList.remove('z');m.style.width=''}
+function show(src,alt,ph){fit();d.classList.toggle('ph',ph);m.src=src;m.alt=alt;d.showModal();d.scrollTop=0;d.scrollLeft=0}
+document.querySelectorAll('.rv-zoom').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.href,a.querySelector('img').alt,false)})});
+document.querySelectorAll('#reviews-ps .rv-pair img,#reviews-ps .rv-look3 img').forEach(function(i){i.tabIndex=0;i.setAttribute('role','button');function o(){show(i.currentSrc||i.src,i.alt,true)}i.addEventListener('click',o);i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})});
+m.addEventListener('click',function(e){if(!d.classList.contains('ph'))return;if(m.classList.contains('z')){fit();return}var r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;m.style.width=Math.round(r.width*2.4)+'px';m.classList.add('z');d.scrollLeft=x*m.offsetWidth-d.clientWidth/2;d.scrollTop=y*m.offsetHeight-d.clientHeight/2});
+d.addEventListener('click',function(e){if(e.target!==m)d.close()})})();</script>
 </body>
 </html>
